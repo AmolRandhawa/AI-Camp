@@ -6,6 +6,7 @@ load_dotenv()
 
 def get_weather(city: str):
     """Get weather for a given city"""
+    return {'weather': 'sunny', 'temperature': '25' }
 
 
 # Initialize Gemini model
@@ -13,7 +14,8 @@ llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 # Create agent with the model
 agent = create_agent(
-    model = llm
+    model = llm,
+    tools=[get_weather]
 )
 # response1 = llm.invoke("How is the weather in Rome?")
 
@@ -26,4 +28,4 @@ response1 = agent.invoke(
 # print(response1.text)
 
 # print last message from agent (the AI response)
-print(response1)
+print(response1['messages'][-1].text)
