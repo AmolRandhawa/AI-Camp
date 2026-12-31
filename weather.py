@@ -17,17 +17,31 @@ def get_location():
 # Initialize Gemini model
 llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
+# specify the role of the agent
+system_prompt="""
+You are a weather assistant.
+YOUR WORKFLOW:
+1. If the user asks about weather WITHOUT specifying a location, you MUST:
+    - First call get_location() to find their location
+    - Then call get_weather(city) with that location
+
+2. If the user provides a city, call get_weather(city) directly.
+"""
+
 # Create agent with the model
 agent = create_agent(
     model = llm,
-    tools=[get_weather, get_location]
+    tools=[get_weather, get_location],
+    system_prompt=system_prompt
 )
+
+user_query = input("Enter your query: ")
 # response1 = llm.invoke("How is the weather in Rome?")
 
 # just passing the string prompt will throw an error if not handled
 response1 = agent.invoke(
     {"messages": [{'role': "user", 
-                   'content': "How is the weather"}]}
+                   'content': user_query}]}
 )
 
 # print(response1.text)
