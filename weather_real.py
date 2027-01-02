@@ -20,9 +20,9 @@ def get_weather(city: str):
     data = response.json()
     return data
 
-# revisit
 def get_location():
     """Get user's current location. Use this when user asks about weather without specifying a city"""
+    # header mimics a browser so API returns correct data
     response = requests.get("https://ipapi.co/json/", headers = {'User-agent': 'your-bot 0.1'})
     data = response.json()
     city = data['city']
@@ -42,6 +42,11 @@ YOUR WORKFLOW:
     - Then call get_weather(city) with that location
 
 2. If the user provides a city, call get_weather(city) directly.
+
+3. Use your knowledge to determine which temperature unit is standard for the given location. 
+If location uses Farenheit, return temperature in F, else use Celcius.
+
+4. Present the weather information including temperature, condition, wind speed, feels like, and any other relevant details.
 """
 
 # Create agent with the model
